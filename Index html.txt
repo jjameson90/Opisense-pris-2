@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Opisense — Prismodell 2025</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --sand-100:#FAFAF8;--sand-200:#F2EFE9;--sand-300:#E8E3DA;--sand-400:#CEC7BB;
+  --green-100:#EEF5EC;--green-200:#D6E8D2;--green-300:#AECFA8;--green-400:#7DAF76;
+  --green-500:#4F8B48;--green-600:#376B31;--green-700:#275226;--green-800:#1D3D1C;
+  --warm-900:#22201C;--ink:#111110;--mid:#4A4845;--muted:#7A7774;--rule:#E4E0D8;
+  --white:#FFFFFF;--serif:'Cormorant Garamond',Georgia,serif;
+  --sans:'DM Sans',system-ui,sans-serif;--ease:cubic-bezier(0.16,1,0.3,1);
+}
+html{scroll-behavior:smooth;}
+body{font-family:var(--sans);background:var(--sand-100);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+a{color:inherit;}
+
+/* NAV */
+.nav{position:fixed;top:0;left:0;right:0;z-index:200;height:60px;display:flex;align-items:center;justify-content:space-between;padding:0 52px;background:rgba(250,248,245,0.92);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid rgba(210,198,180,0.4);transition:box-shadow 0.3s;}
+.nav.shadow{box-shadow:0 2px 32px rgba(0,0,0,0.07);}
+.nav-logo{font-family:var(--serif);font-size:22px;font-weight:500;letter-spacing:0.015em;color:var(--ink);text-decoration:none;}
+.nav-links{display:flex;gap:32px;list-style:none;}
+.nav-links a{font-size:13px;color:var(--mid);text-decoration:none;transition:color 0.18s;}
+.nav-links a:hover{color:var(--ink);}
+.nav-btn{font-family:var(--sans);font-size:13px;font-weight:500;padding:9px 22px;border-radius:100px;background:var(--green-600);color:var(--white);text-decoration:none;transition:background 0.18s,transform 0.15s;}
+.nav-btn:hover{background:var(--green-700);transform:translateY(-1px);}
+
+/* SHARED */
+section{padding:108px 24px;}
+.wrap{max-width:1120px;margin:0 auto;}
+.eyebrow{display:flex;align-items:center;gap:10px;font-size:11px;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:var(--green-600);margin-bottom:16px;}
+.eyebrow::before{content:'';display:block;width:24px;height:1.5px;background:var(--green-500);flex-shrink:0;}
+.section-title{font-family:var(--serif);font-size:clamp(36px,4.5vw,60px);font-weight:300;line-height:1.06;letter-spacing:-0.02em;color:var(--ink);margin-bottom:14px;}
+.section-title em{font-style:italic;color:var(--green-600);}
+.section-lead{font-size:16px;font-weight:300;line-height:1.72;color:var(--mid);max-width:540px;}
+
+/* ═══ PLANS ═══ */
+.sec-plans{background:var(--white);padding-top:140px;}
+
+.solo-card{background:var(--sand-100);border:1px solid var(--rule);border-radius:22px;padding:36px 40px;display:grid;grid-template-columns:1.2fr 1fr 1.4fr;gap:40px;align-items:center;margin-top:56px;margin-bottom:64px;position:relative;overflow:hidden;}
+.solo-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--green-300),var(--green-500));}
+.solo-kicker{font-size:10px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--green-600);margin-bottom:8px;}
+.solo-name{font-family:var(--serif);font-size:40px;font-weight:300;letter-spacing:-0.02em;color:var(--ink);margin-bottom:4px;}
+.solo-tag{font-size:13px;font-weight:300;color:var(--mid);}
+.solo-price-col{text-align:center;}
+.solo-price{font-family:var(--serif);font-size:60px;font-weight:300;letter-spacing:-0.03em;color:var(--ink);line-height:1;}
+.solo-unit{font-size:12px;color:var(--muted);margin-top:4px;}
+.solo-impl{display:inline-block;margin-top:10px;font-size:11px;font-weight:500;background:var(--green-100);color:var(--green-700);padding:3px 12px;border-radius:100px;}
+.solo-quotas{list-style:none;}
+.solo-q{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--sand-300);font-size:13px;}
+.solo-q:last-child{border-bottom:none;}
+.solo-ql{color:var(--mid);font-weight:300;}
+.solo-qv{font-weight:500;}
+
+.plans-label{font-size:11px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-bottom:20px;display:flex;align-items:center;gap:10px;}
+.plans-label::before{content:'';display:block;width:20px;height:1px;background:var(--sand-400);}
+.plans-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+
+.plan-card{background:var(--white);border:1px solid var(--rule);border-radius:22px;padding:28px 22px 24px;display:flex;flex-direction:column;position:relative;overflow:hidden;transition:transform 0.3s var(--ease),box-shadow 0.3s var(--ease),border-color 0.2s;}
+.plan-card::after{content:'';position:absolute;top:0;left:0;right:0;height:3px;border-radius:22px 22px 0 0;}
+.plan-card.t1::after{background:linear-gradient(90deg,#AECFA8,#7DAF76);}
+.plan-card.t2::after{background:linear-gradient(90deg,#7DAF76,#4F8B48);}
+.plan-card.t3::after{background:linear-gradient(90deg,#4F8B48,#376B31);}
+.plan-card.t4{background:var(--green-700);border-color:transparent;}
+.plan-card.t4::after{display:none;}
+.plan-card:not(.t4):hover{transform:translateY(-7px);box-shadow:0 20px 52px rgba(0,0,0,0.09);border-color:transparent;}
+
+.plan-size{font-size:10px;font-weight:500;letter-spacing:0.09em;text-transform:uppercase;color:var(--green-600);margin-bottom:4px;}
+.t4 .plan-size{color:var(--green-300);}
+.plan-name{font-family:var(--serif);font-size:26px;font-weight:400;color:var(--ink);margin-bottom:4px;}
+.t4 .plan-name{color:white;}
+.plan-tagline{font-size:12px;font-weight:300;color:var(--mid);margin-bottom:20px;line-height:1.4;}
+.t4 .plan-tagline{color:rgba(255,255,255,0.55);}
+.plan-price{font-family:var(--serif);font-size:38px;font-weight:300;letter-spacing:-0.03em;color:var(--ink);line-height:1;}
+.t4 .plan-price{color:white;}
+.plan-unit{font-size:11px;color:var(--muted);margin-top:3px;}
+.t4 .plan-unit{color:rgba(255,255,255,0.5);}
+.plan-impl{display:inline-block;font-size:10.5px;font-weight:500;background:var(--green-100);color:var(--green-700);padding:3px 10px;border-radius:100px;margin-top:10px;}
+.t4 .plan-impl{background:rgba(255,255,255,0.14);color:rgba(255,255,255,0.82);}
+.plan-sep{height:1px;background:var(--rule);margin:18px 0;}
+.t4 .plan-sep{background:rgba(255,255,255,0.14);}
+
+.plan-quotas{list-style:none;flex:1;}
+.plan-q{display:flex;justify-content:space-between;align-items:baseline;padding:6px 0;border-bottom:1px solid var(--sand-200);font-size:12px;}
+.t4 .plan-q{border-color:rgba(255,255,255,0.09);}
+.plan-q:last-child{border-bottom:none;}
+.plan-ql{color:var(--mid);font-weight:300;}
+.t4 .plan-ql{color:rgba(255,255,255,0.55);}
+.plan-qv{font-weight:500;color:var(--ink);}
+.t4 .plan-qv{color:white;}
+
+.plan-persona{margin-top:16px;padding:11px 13px;background:var(--sand-100);border:1px solid var(--rule);border-radius:10px;}
+.t4 .plan-persona{background:rgba(255,255,255,0.09);border-color:rgba(255,255,255,0.12);}
+.plan-persona-label{font-size:9.5px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--green-600);margin-bottom:4px;}
+.t4 .plan-persona-label{color:var(--green-300);}
+.plan-persona-text{font-size:11.5px;font-weight:300;color:var(--mid);line-height:1.5;}
+.t4 .plan-persona-text{color:rgba(255,255,255,0.6);}
+
+.enterprise-bar{margin-top:18px;padding:22px 28px;background:var(--sand-100);border:1px solid var(--rule);border-radius:16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;}
+.ebar-title{font-size:13.5px;font-weight:500;color:var(--ink);}
+.ebar-desc{font-size:13px;font-weight:300;color:var(--mid);margin-top:2px;}
+.ebar-btn{font-family:var(--sans);font-size:13px;font-weight:500;padding:10px 22px;border-radius:100px;background:var(--green-600);color:white;text-decoration:none;white-space:nowrap;transition:background 0.18s;}
+.ebar-btn:hover{background:var(--green-700);}
+
+/* ═══ AI-POENG ═══ */
+.sec-aipoeng{background:var(--sand-200);}
+.aipoeng-layout{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start;margin-top:56px;}
+.aipoeng-callout{background:var(--green-700);border-radius:22px;padding:44px 40px;color:white;}
+.apc-kicker{font-size:10px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.5);margin-bottom:12px;}
+.apc-title{font-family:var(--serif);font-size:38px;font-weight:300;line-height:1.05;letter-spacing:-0.02em;color:white;margin-bottom:14px;}
+.apc-title em{font-style:italic;color:var(--green-300);}
+.apc-body{font-size:14px;font-weight:300;line-height:1.72;color:rgba(255,255,255,0.7);margin-bottom:24px;}
+.apc-def{background:rgba(255,255,255,0.1);border-radius:14px;padding:20px 22px;}
+.apc-def-label{font-size:10px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.5);margin-bottom:8px;}
+.apc-def-text{font-size:13.5px;font-weight:300;color:rgba(255,255,255,0.8);line-height:1.65;}
+
+.aipoeng-examples{display:flex;flex-direction:column;gap:12px;}
+.ape-card{background:var(--white);border:1px solid var(--rule);border-radius:16px;padding:20px 22px;display:flex;justify-content:space-between;align-items:center;gap:20px;transition:box-shadow 0.2s;}
+.ape-card:hover{box-shadow:0 6px 24px rgba(0,0,0,0.06);}
+.ape-left{}
+.ape-tag{font-size:10px;font-weight:500;letter-spacing:0.09em;text-transform:uppercase;color:var(--green-600);margin-bottom:4px;}
+.ape-action{font-size:14px;font-weight:500;color:var(--ink);margin-bottom:3px;}
+.ape-desc{font-size:12px;font-weight:300;color:var(--muted);}
+.ape-cost{text-align:right;flex-shrink:0;}
+.ape-poeng{font-family:var(--serif);font-size:28px;font-weight:300;color:var(--ink);line-height:1;}
+.ape-unit{font-size:11px;color:var(--muted);margin-top:2px;}
+
+.aipoeng-note{margin-top:16px;padding:16px 18px;background:var(--sand-100);border:1px solid var(--rule);border-radius:14px;font-size:13px;font-weight:300;color:var(--mid);line-height:1.65;}
+.aipoeng-note strong{font-weight:500;color:var(--ink);}
+
+/* ═══ OVERUSE ═══ */
+.sec-overuse{background:var(--white);}
+.overuse-intro{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start;margin-top:56px;margin-bottom:0;}
+.overuse-text p{font-size:15px;font-weight:300;line-height:1.75;color:var(--mid);margin-bottom:14px;}
+.cap-callout{background:var(--green-700);border-radius:20px;padding:36px 32px;}
+.cap-callout-title{font-family:var(--serif);font-size:28px;font-weight:300;color:white;letter-spacing:-0.02em;margin-bottom:10px;line-height:1.1;}
+.cap-callout-title em{font-style:italic;color:var(--green-300);}
+.cap-callout-body{font-size:13.5px;font-weight:300;color:rgba(255,255,255,0.68);line-height:1.65;}
+.cap-steps{margin-top:20px;display:flex;flex-direction:column;gap:10px;}
+.cap-step{display:flex;gap:12px;align-items:flex-start;}
+.cap-step-num{width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,0.14);color:rgba(255,255,255,0.8);font-size:11px;font-weight:500;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;}
+.cap-step-text{font-size:13px;font-weight:300;color:rgba(255,255,255,0.7);line-height:1.5;}
+.ov-table{width:100%;border-collapse:collapse;border-radius:18px;overflow:hidden;box-shadow:0 4px 32px rgba(0,0,0,0.06);margin-top:8px;}
+.ov-table thead tr{background:var(--ink);}
+.ov-table th{padding:13px 20px;font-size:10px;font-weight:500;letter-spacing:0.09em;text-transform:uppercase;color:rgba(255,255,255,0.5);text-align:left;}
+.ov-table tbody tr{background:var(--sand-100);border-bottom:1px solid var(--sand-200);transition:background 0.14s;}
+.ov-table tbody tr:last-child{border-bottom:none;}
+.ov-table tbody tr:hover{background:var(--sand-200);}
+.ov-table td{padding:14px 20px;font-size:13.5px;font-weight:300;color:var(--ink);vertical-align:top;}
+.ov-table td:last-child{white-space:nowrap;}
+.ov-pill{display:inline-block;font-size:12px;font-weight:500;padding:4px 12px;border-radius:100px;background:var(--green-100);color:var(--green-700);}
+.ov-note{font-size:11.5px;color:var(--muted);margin-top:4px;font-weight:300;}
+
+/* ═══ CALCULATOR ═══ */
+.sec-calc{background:var(--sand-200);}
+.calc-layout{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:56px;align-items:start;}
+
+.calc-panel{background:var(--white);border:1px solid var(--rule);border-radius:22px;padding:36px 32px;}
+.calc-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:32px;}
+.calc-tab{background:var(--sand-100);border:1.5px solid var(--rule);border-radius:12px;padding:11px 8px;text-align:center;cursor:pointer;font-family:var(--sans);transition:all 0.2s;}
+.calc-tab .ct-name{font-size:13px;font-weight:500;color:var(--ink);display:block;}
+.calc-tab .ct-size{font-size:10px;color:var(--muted);display:block;margin-top:2px;}
+.calc-tab.active{background:var(--green-700);border-color:transparent;}
+.calc-tab.active .ct-name{color:white;}
+.calc-tab.active .ct-size{color:rgba(255,255,255,0.6);}
+
+.calc-field{margin-bottom:24px;}
+.calc-field-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;}
+.calc-label{font-size:13px;font-weight:500;color:var(--ink);}
+.calc-inc{font-size:11px;color:var(--muted);}
+.calc-inc span{font-weight:500;color:var(--green-600);}
+
+.slider-wrap{display:flex;align-items:center;gap:14px;}
+input[type=range]{flex:1;-webkit-appearance:none;appearance:none;height:5px;border-radius:5px;outline:none;cursor:pointer;}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:var(--green-600);cursor:pointer;box-shadow:0 2px 8px rgba(55,107,49,0.3);transition:transform 0.15s;}
+input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.15);}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--green-600);cursor:pointer;border:none;}
+
+.slider-val{font-family:var(--serif);font-size:20px;font-weight:300;color:var(--ink);min-width:60px;text-align:right;line-height:1;}
+.slider-val.over{color:#c0392b;}
+
+.ov-line{display:flex;justify-content:space-between;font-size:11.5px;margin-top:5px;min-height:16px;}
+.ov-line-lbl{color:var(--muted);}
+.ov-line-cost{color:#c0392b;font-weight:500;}
+.ov-line-ok{color:var(--green-600);}
+
+/* Result card */
+.calc-sticky{position:sticky;top:80px;}
+.result-card{background:var(--white);border:1px solid var(--rule);border-radius:22px;overflow:hidden;box-shadow:0 8px 52px rgba(0,0,0,0.09);}
+.result-top{background:var(--green-700);padding:28px 30px 24px;}
+.res-plan-tag{font-size:10.5px;font-weight:500;letter-spacing:0.09em;text-transform:uppercase;color:rgba(255,255,255,0.5);margin-bottom:8px;}
+.res-lbl{font-size:13px;color:rgba(255,255,255,0.6);margin-bottom:4px;}
+.res-total{font-family:var(--serif);font-size:58px;font-weight:300;letter-spacing:-0.03em;color:white;line-height:1;}
+.res-unit{font-size:12px;color:rgba(255,255,255,0.45);margin-top:4px;}
+.result-body{padding:22px 26px;}
+.res-row{display:flex;justify-content:space-between;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--sand-200);font-size:13px;}
+.res-row:last-child{border-bottom:none;}
+.res-rl{color:var(--mid);font-weight:300;}
+.res-rv{font-weight:500;color:var(--ink);}
+.res-rv.grn{color:var(--green-600);}
+.res-rv.red{color:#c0392b;}
+.res-rv.dim{color:var(--muted);font-weight:300;font-size:12px;}
+.res-total-row{border-top:2px solid var(--sand-300)!important;margin-top:4px;padding-top:14px!important;}
+.res-total-row .res-rl{font-weight:500;color:var(--ink);}
+.res-total-row .res-rv{font-size:16px;}
+
+.cap-box{border-top:1px solid var(--sand-200);padding:20px 26px 24px;}
+.cap-box-label{font-size:12.5px;font-weight:500;color:var(--ink);margin-bottom:4px;}
+.cap-box-desc{font-size:12px;color:var(--muted);margin-bottom:12px;line-height:1.5;}
+.cap-row{display:flex;gap:8px;align-items:center;}
+.cap-input{flex:1;padding:10px 14px;border:1.5px solid var(--rule);border-radius:12px;font-family:var(--sans);font-size:14px;color:var(--ink);background:var(--sand-100);outline:none;transition:border-color 0.18s;}
+.cap-input:focus{border-color:var(--green-500);}
+.cap-unit{font-size:13px;color:var(--mid);}
+.cap-status{margin-top:10px;font-size:12px;line-height:1.5;display:none;}
+.cap-status.show{display:block;}
+.cap-status.ok{color:var(--green-600);}
+.cap-status.warn{color:#c0392b;}
+
+.impl-notice{background:var(--sand-100);border-radius:12px;padding:14px 16px;margin:0 26px 24px;font-size:12px;color:var(--mid);line-height:1.6;}
+.impl-notice strong{color:var(--ink);font-weight:500;}
+
+/* ═══ ONBOARDING ═══ */
+.sec-ob{background:var(--sand-200);}
+.ob-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:52px;}
+.ob-card{background:var(--white);border:1px solid var(--rule);border-radius:20px;padding:26px 22px;display:flex;flex-direction:column;position:relative;overflow:hidden;}
+.ob-card::after{content:'';position:absolute;top:0;left:0;right:0;height:3px;border-radius:20px 20px 0 0;}
+.ob-t1::after{background:linear-gradient(90deg,#AECFA8,#7DAF76);}
+.ob-t2::after{background:linear-gradient(90deg,#7DAF76,#4F8B48);}
+.ob-t3::after{background:linear-gradient(90deg,#4F8B48,#376B31);}
+.ob-t4::after{background:linear-gradient(90deg,#376B31,#275226);}
+.ob-plan{font-size:10px;font-weight:500;letter-spacing:0.09em;text-transform:uppercase;color:var(--green-600);margin-bottom:4px;}
+.ob-name{font-family:var(--serif);font-size:21px;font-weight:400;color:var(--ink);margin-bottom:18px;}
+.ob-items{list-style:none;flex:1;}
+.ob-item{display:flex;gap:9px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--sand-200);font-size:12.5px;font-weight:300;color:var(--mid);line-height:1.45;}
+.ob-item:last-child{border-bottom:none;}
+.ob-chk{color:var(--green-500);font-size:12px;flex-shrink:0;margin-top:1px;}
+.ob-dur{display:inline-block;margin-top:16px;font-size:10.5px;font-weight:500;background:var(--green-100);color:var(--green-700);padding:3px 10px;border-radius:100px;}
+
+/* ═══ PILOT ═══ */
+.sec-pilot{background:var(--white);}
+.pilot-layout{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;margin-top:56px;}
+.pilot-card{border-radius:26px;overflow:hidden;box-shadow:0 8px 48px rgba(0,0,0,0.09);}
+.pilot-top{background:var(--green-700);padding:34px 38px;}
+.pilot-lbl{font-size:10.5px;letter-spacing:0.09em;text-transform:uppercase;color:rgba(255,255,255,0.52);margin-bottom:6px;}
+.pilot-price{font-family:var(--serif);font-size:60px;font-weight:300;letter-spacing:-0.03em;line-height:1;color:white;}
+.pilot-note{font-size:12.5px;color:rgba(255,255,255,0.56);margin-top:6px;}
+.pilot-body{background:var(--white);padding:28px 38px;}
+.pilot-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--sand-200);font-size:13.5px;}
+.pilot-row:last-child{border-bottom:none;}
+.pilot-rl{color:var(--mid);font-weight:300;}
+.pilot-rv{font-weight:500;}
+.pilot-points{display:flex;flex-direction:column;}
+.ppt{display:flex;gap:16px;align-items:flex-start;padding:18px 0;border-bottom:1px solid var(--sand-300);}
+.ppt:last-child{border-bottom:none;}
+.ppt-ico{width:36px;height:36px;border-radius:10px;background:var(--green-100);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;}
+.ppt-title{font-size:13.5px;font-weight:500;color:var(--ink);margin-bottom:3px;}
+.ppt-desc{font-size:12.5px;font-weight:300;color:var(--mid);line-height:1.56;}
+
+/* ═══ FAQ ═══ */
+.sec-faq{background:var(--sand-200);}
+.faq-center{text-align:center;margin-bottom:52px;}
+.faq-center .eyebrow{justify-content:center;}
+.faq-list{max-width:700px;margin:0 auto;}
+.faq-item{border-bottom:1px solid var(--rule);}
+.faq-trigger{width:100%;background:none;border:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;font-family:var(--sans);font-size:14.5px;font-weight:500;color:var(--ink);text-align:left;transition:color 0.18s;}
+.faq-trigger:hover{color:var(--green-600);}
+.faq-icon{width:28px;height:28px;border-radius:50%;flex-shrink:0;background:var(--sand-300);color:var(--mid);display:flex;align-items:center;justify-content:center;font-size:16px;transition:background 0.28s,color 0.28s,transform 0.32s var(--ease);}
+.faq-item.is-open .faq-icon{background:var(--green-600);color:white;transform:rotate(45deg);}
+.faq-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows 0.38s var(--ease);}
+.faq-item.is-open .faq-body{grid-template-rows:1fr;}
+.faq-body-inner{overflow:hidden;}
+.faq-answer{padding-bottom:20px;font-size:14px;font-weight:300;line-height:1.72;color:var(--mid);}
+
+/* ═══ CTA ═══ */
+.sec-cta{background:var(--green-700);padding:96px 24px;text-align:center;position:relative;overflow:hidden;}
+.sec-cta::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 65% 55% at 50% 50%,rgba(94,138,88,0.36) 0%,transparent 70%);pointer-events:none;}
+.cta-inner{position:relative;z-index:1;}
+.cta-k{font-size:11px;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.52);margin-bottom:22px;}
+.cta-h{font-family:var(--serif);font-size:clamp(42px,6vw,68px);font-weight:300;letter-spacing:-0.02em;line-height:1.05;color:white;margin-bottom:16px;}
+.cta-h em{font-style:italic;color:var(--green-300);}
+.cta-d{font-size:16px;font-weight:300;color:rgba(255,255,255,0.62);margin-bottom:40px;}
+.cta-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+.btn-w{font-family:var(--sans);font-size:14px;font-weight:500;padding:15px 36px;border-radius:100px;background:white;color:var(--green-700);text-decoration:none;transition:transform 0.15s,box-shadow 0.18s;}
+.btn-w:hover{transform:translateY(-2px);box-shadow:0 10px 32px rgba(0,0,0,0.18);}
+.btn-g{font-family:var(--sans);font-size:14px;font-weight:400;padding:15px 36px;border-radius:100px;background:rgba(255,255,255,0.1);color:white;text-decoration:none;border:1px solid rgba(255,255,255,0.24);transition:background 0.18s;}
+.btn-g:hover{background:rgba(255,255,255,0.17);}
+.cta-contacts{margin-top:44px;display:flex;gap:36px;justify-content:center;flex-wrap:wrap;}
+.cta-ci{font-size:13px;color:rgba(255,255,255,0.48);}
+.cta-ci a{color:rgba(255,255,255,0.78);text-decoration:none;}
+
+footer{background:var(--warm-900);padding:36px 52px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;}
+.footer-logo{font-family:var(--serif);font-size:20px;color:rgba(255,255,255,0.62);}
+.footer-copy{font-size:11.5px;color:rgba(255,255,255,0.28);}
+.footer-links{display:flex;gap:24px;}
+.footer-links a{font-size:11.5px;color:rgba(255,255,255,0.34);text-decoration:none;transition:color 0.18s;}
+.footer-links a:hover{color:rgba(255,255,255,0.65);}
+
+@media(max-width:1060px){
+  .plans-grid{grid-template-columns:repeat(2,1fr);}
+  .calc-layout{grid-template-columns:1fr;}
+  .calc-sticky{position:static;}
+  .ob-grid{grid-template-columns:repeat(2,1fr);}
+  .aipoeng-layout,.overuse-intro{grid-template-columns:1fr;gap:36px;}
+  .solo-card{grid-template-columns:1fr;gap:28px;}
+  .pilot-layout{grid-template-columns:1fr;}
+  .nav{padding:0 24px;}
+  .nav-links{display:none;}
+}
+@media(max-width:640px){
+  .plans-grid{grid-template-columns:1fr;}
+  .calc-tabs{grid-template-columns:repeat(2,1fr);}
+  .ob-grid{grid-template-columns:1fr;}
+  section{padding:80px 18px;}
+  footer{padding:28px 20px;flex-direction:column;align-items:flex-start;}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <a href="#" class="nav-logo">Opisense</a>
+  <ul class="nav-links">
+    <li><a href="#planer">Planer</a></li>
+    <li><a href="#aipoeng">AI-poeng</a></li>
+    <li><a href="#kalkulator">Kalkulator</a></li>
+    <li><a href="#onboarding">Onboarding</a></li>
+    <li><a href="#pilot">Pilot</a></li>
+  </ul>
+  <a href="#kontakt" class="nav-btn">Ta kontakt</a>
+</nav>
+
+<!-- ════ PLANS ════ -->
+<section class="sec-plans" id="planer">
+  <div class="wrap">
+    <div class="eyebrow">Abonnement 2025</div>
+    <h2 class="section-title">Velg riktig <em>utgangspunkt</em></h2>
+    <p class="section-lead">Alle pakker inkluderer en fast kvote per måned. Bruker du mer, faktureres overskridelsen automatisk — du setter selv en grense for å unngå overraskelser.</p>
+
+    <!-- SOLO -->
+    <div class="solo-card">
+      <div>
+        <div class="solo-kicker">Privatperson · Self-serve</div>
+        <div class="solo-name">Solo</div>
+        <div class="solo-tag">For konsulenter, rådgivere og freelancere</div>
+      </div>
+      <div class="solo-price-col">
+        <div class="solo-price">399</div>
+        <div class="solo-unit">kr / måned eks. mva</div>
+        <div class="solo-impl">Ingen implementeringskostnad</div>
+      </div>
+      <ul class="solo-quotas">
+        <li class="solo-q"><span class="solo-ql">Brukere</span><span class="solo-qv">1</span></li>
+        <li class="solo-q"><span class="solo-ql">Møter / mnd</span><span class="solo-qv">10</span></li>
+        <li class="solo-q"><span class="solo-ql">AI-samtaler / mnd</span><span class="solo-qv">200</span></li>
+        <li class="solo-q"><span class="solo-ql">Dokumentsøk (RAG)</span><span class="solo-qv">100</span></li>
+        <li class="solo-q"><span class="solo-ql">AI-agenter</span><span class="solo-qv">Ubegrenset antall</span></li>
+        <li class="solo-q"><span class="solo-ql">AI-poeng / mnd</span><span class="solo-qv">2 000</span></li>
+        <li class="solo-q"><span class="solo-ql">Datalagring</span><span class="solo-qv">20 GB</span></li>
+      </ul>
+    </div>
+
+    <div class="plans-label">Bedriftsplaner</div>
+    <div class="plans-grid">
+
+      <div class="plan-card t1">
+        <div class="plan-size">1 – 15 ansatte</div>
+        <div class="plan-name">Liten</div>
+        <div class="plan-tagline">Kom i gang med AI-assistert drift</div>
+        <div class="plan-price">3 900</div>
+        <div class="plan-unit">kr / måned eks. mva</div>
+        <span class="plan-impl">Impl: 24 900 kr</span>
+        <div class="plan-sep"></div>
+        <ul class="plan-quotas">
+          <li class="plan-q"><span class="plan-ql">Møter / mnd</span><span class="plan-qv">80</span></li>
+          <li class="plan-q"><span class="plan-ql">AI-samtaler</span><span class="plan-qv">1 200</span></li>
+          <li class="plan-q"><span class="plan-ql">Dokumentsøk (RAG)</span><span class="plan-qv">600</span></li>
+          <li class="plan-q"><span class="plan-ql">AI-agenter</span><span class="plan-qv">Ubegrenset</span></li>
+          <li class="plan-q"><span class="plan-ql">AI-poeng / mnd</span><span class="plan-qv">15 000</span></li>
+          <li class="plan-q"><span class="plan-ql">Datalagring</span><span class="plan-qv">150 GB</span></li>
+        </ul>
+        <div class="plan-persona">
+          <div class="plan-persona-label">Passer for</div>
+          <div class="plan-persona-text">Advokatfirma, regnskapskontor eller liten fagbedrift med 3–15 ansatte.</div>
+        </div>
+      </div>
+
+      <div class="plan-card t2">
+        <div class="plan-size">16 – 50 ansatte</div>
+        <div class="plan-name">SMB</div>
+        <div class="plan-tagline">Skalér AI på tvers av team og avdelinger</div>
+        <div class="plan-price">7 900</div>
+        <div class="plan-unit">kr / måned eks. mva</div>
+        <span class="plan-impl">Impl: 49 900 kr</span>
+        <div class="plan-sep"></div>
+        <ul class="plan-quotas">
+          <li class="plan-q"><span class="plan-ql">Møter / mnd</span><span class="plan-qv">250</span></li>
+          <li class="plan-q"><span class="plan-ql">AI-samtaler</span><span class="plan-qv">5 000</span></li>
+          <li class="plan-q"><span class="plan-ql">Dokumentsøk (RAG)</span><span class="plan-qv">2 500</span></li>
+          <li class="plan-q"><span class="plan-ql">AI-agenter</span><span class="plan-qv">Ubegrenset</span></li>
+          <li class="plan-q"><span class="plan-ql">AI-poeng / mnd</span><span class="plan-qv">50 000</span></li>
+          <li class="plan-q"><span class="plan-ql">Datalagring</span><span class="plan-qv">500 GB</span></li>
+        </ul>
+        <div class="plan-persona">
+          <div class="plan-persona-label">Passer for</div>
+          <div class="plan-persona-text">Konsulentselskap, prosjektbasert virksomhet eller SMB med 15–50 ansatte.</div>
+        </div>
+      </div>
+
+      <div class="plan-card t3">
+        <div class="plan-size">51 – 150 ansatte</div>
+        <div class="plan-name">Mellomstor</div>
+        <div class="plan-tagline">Full AI-integrasjon på tvers av virksomheten</div>
+        <div class="plan-price">17 900</div>
+        <div class="plan-unit">kr / måned eks. mva</div>
+        <span class="plan-impl">Impl: 89 900 kr</span>
+        <div class="plan-sep"></div>
+        <ul class="plan-quotas">
+          <li class="plan-q"><span class="plan-ql">Møter / mnd</span><span class="plan-qv">800</span></li>
+          <li class="plan-q"><span class="plan-ql">AI-samtaler</span><span class="plan-qv">16 000</span></li>
+          <li class="plan-q"><span class="plan-ql">Dokumentsøk (RAG)</span><span class="plan-qv">8 000</span></li>
+          <li class="plan-q"><span class="plan-ql">AI-agenter</span><span class="plan-qv">Ubegrenset</span></li>
+          <li class="plan-q"><span class="plan-ql">AI-poeng / mnd</span><span class="plan-qv">150 000</span></li>
+          <li class="plan-q"><span class="plan-ql">Datalagring</span><span class="plan-qv">2 TB</span></li>
+        </ul>
+        <div class="plan-persona">
+          <div class="plan-persona-label">Passer for</div>
+          <div class="plan-persona-text">Byggefirma, ingeniørselskap eller etablert SMB med behov for automatisering på avdelingsnivå.</div>
+        </div>
+      </div>
+
+      <div class="plan-card t4">
+        <div class="plan-size">151 – 500 ansatte</div>
+        <div class="plan-name">Stor organisasjon</div>
+        <div class="plan-tagline">Enterprise-kapasitet med compliance og DPIA</div>
+        <div class="plan-price">34 900</div>
+        <div class="plan-unit">kr / måned eks. mva</div>
+        <span class="plan-impl">Impl: 174 900 kr</span>
+        <div class="plan-sep"></div>
+        <ul class="plan-quotas">
+          <li class="plan-q"><span class="plan-ql">Møter / mnd</span><span class="plan-qv">2 500</span></li>
+          <li class="plan-q"><span class="plan-ql">AI-samtaler</span><span class="plan-qv">50 000</span></li>
+          <li class="plan-q"><span class="plan-ql">Dokumentsøk (RAG)</span><span class="plan-qv">25 000</span></li>
+          <li class="plan-q"><span class="plan-ql">AI-agenter</span><span class="plan-qv">Ubegrenset</span></li>
+          <li class="plan-q"><span class="plan-ql">AI-poeng / mnd</span><span class="plan-qv">500 000</span></li>
+          <li class="plan-q"><span class="plan-ql">Datalagring</span><span class="plan-qv">10 TB</span></li>
+        </ul>
+        <div class="plan-persona">
+          <div class="plan-persona-label">Passer for</div>
+          <div class="plan-persona-text">Kommune, fylke eller stor virksomhet med behov for DPIA og dedikert implementeringsteam.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="enterprise-bar">
+      <div>
+        <div class="ebar-title">500+ ansatte — Konsern / Enterprise</div>
+        <div class="ebar-desc">Ubegrenset kapasitet · Dedikert miljø · Compliance-pakke · Implementering fra 249 900 kr</div>
+      </div>
+      <a href="#kontakt" class="ebar-btn">Ta kontakt →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ════ AI-POENG ════ -->
+<section class="sec-aipoeng" id="aipoeng">
+  <div class="wrap">
+    <div class="eyebrow">AI-poeng forklart</div>
+    <h2 class="section-title">Hva er <em>AI-poeng?</em></h2>
+    <p class="section-lead">AI-agenter bruker regnekraft for å tenke, planlegge og utføre oppgaver. AI-poeng er vår måte å måle denne aktiviteten på — uavhengig av hvilke agenter du bruker.</p>
+
+    <div class="aipoeng-layout">
+      <div class="aipoeng-callout">
+        <div class="apc-kicker">Hva er egentlig AI-poeng?</div>
+        <div class="apc-title">Ubegrenset antall<br><em>agenter</em> — kontroll<br>på forbruket</div>
+        <div class="apc-body">Du kan opprette så mange AI-agenter du vil. Det du betaler for er aktiviteten de utfører — ikke antallet. AI-poeng måler denne aktiviteten på en enkel måte, uavhengig av hvilken AI-modell som kjøres i bakgrunnen.</div>
+        <div class="apc-def">
+          <div class="apc-def-label">Teknisk definisjon</div>
+          <div class="apc-def-text">1 AI-poeng = 1 000 tokens behandlet av AI-motoren. Tokens er de grunnleggende enhetene AI-modeller bruker for å lese og skrive tekst — omtrent 1 token per 4 tegn. En vanlig setning bruker rundt 15–20 tokens.</div>
+        </div>
+      </div>
+
+      <div>
+        <div class="aipoeng-examples">
+          <div class="ape-card">
+            <div class="ape-left">
+              <div class="ape-tag">Lett oppgave</div>
+              <div class="ape-action">Enkel AI-samtale</div>
+              <div class="ape-desc">Spørsmål og svar, kort kontekst, standard modell</div>
+            </div>
+            <div class="ape-cost">
+              <div class="ape-poeng">1–3</div>
+              <div class="ape-unit">AI-poeng</div>
+            </div>
+          </div>
+          <div class="ape-card">
+            <div class="ape-left">
+              <div class="ape-tag">Middels oppgave</div>
+              <div class="ape-action">Møtereferat og oppsummering</div>
+              <div class="ape-desc">Transkripsjon + analyse + handlingspunkter</div>
+            </div>
+            <div class="ape-cost">
+              <div class="ape-poeng">10–30</div>
+              <div class="ape-unit">AI-poeng</div>
+            </div>
+          </div>
+          <div class="ape-card">
+            <div class="ape-left">
+              <div class="ape-tag">Tung oppgave</div>
+              <div class="ape-action">Kompleks agentflyt</div>
+              <div class="ape-desc">Flertrinnsprosess med systemintegrasjon og analyse</div>
+            </div>
+            <div class="ape-cost">
+              <div class="ape-poeng">50–200</div>
+              <div class="ape-unit">AI-poeng</div>
+            </div>
+          </div>
+          <div class="ape-card">
+            <div class="ape-left">
+              <div class="ape-tag">Premium modell</div>
+              <div class="ape-action">Avansert analyse / Opus-nivå AI</div>
+              <div class="ape-desc">Tunge resonneringsoppgaver med høykapasitetsmodell</div>
+            </div>
+            <div class="ape-cost">
+              <div class="ape-poeng">100–500</div>
+              <div class="ape-unit">AI-poeng</div>
+            </div>
+          </div>
+        </div>
+        <div class="aipoeng-note">
+          <strong>Eksempel:</strong> En SMB-bedrift med 35 ansatte og 50 000 inkluderte AI-poeng kan kjøre ca. 8 000 enkle samtaler, 2 000 møtereferater, eller 500 tunge agentflyter per måned — eller en kombinasjon. Dashbordet viser forbruk i sanntid per agent og bruker.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ OVERUSE ════ -->
+<section class="sec-overuse" id="overforbruk">
+  <div class="wrap">
+    <div class="eyebrow">Overforbruk</div>
+    <h2 class="section-title">Fleksibelt der du trenger det — <em>kontrollert av deg</em></h2>
+
+    <div class="overuse-intro">
+      <div class="overuse-text">
+        <p>Pakken din inkluderer en fast månedlig kvote. Bruker du mer, faktureres overskridelsen automatisk ved månedsslutt. Du trenger aldri å gjøre noe manuelt.</p>
+        <table class="ov-table">
+          <thead><tr><th>Tjeneste</th><th>Overbrukspris</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><strong>Møter</strong><div class="ov-note">Inntil 60 min = 1 enhet. Møter over 60 min teller som 2 enheter.</div></td>
+              <td><span class="ov-pill">19 kr / møte</span></td>
+            </tr>
+            <tr>
+              <td><strong>AI-samtaler</strong><div class="ov-note">Spørsmål til AI-assistenten med mulighet for nettsøk og interne svar.</div></td>
+              <td><span class="ov-pill">2 kr / samtale</span></td>
+            </tr>
+            <tr>
+              <td><strong>Dokumentsøk (RAG)</strong><div class="ov-note">Søk i opplastede filer, kontrakter og prosedyrer.</div></td>
+              <td><span class="ov-pill">1,50 kr / søk</span></td>
+            </tr>
+            <tr>
+              <td><strong>AI-poeng</strong><div class="ov-note">Ekstra agentkapasitet utover inkludert kvote.</div></td>
+              <td><span class="ov-pill">0,50 kr / poeng</span></td>
+            </tr>
+            <tr>
+              <td><strong>Ekstra datalagring</strong><div class="ov-note">Utover inkludert kvote — kvotenivåene er romslig satt.</div></td>
+              <td><span class="ov-pill">0,49 kr / GB</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="cap-callout">
+        <div class="cap-callout-title">Sett din<br><em>betalingsgrense</em></div>
+        <div class="cap-callout-body">Du styrer risikoen selv — sett en øvre grense for hva du vil bruke per måned, og vi tar oss av resten automatisk.</div>
+        <div class="cap-steps">
+          <div class="cap-step"><div class="cap-step-num">1</div><div class="cap-step-text">Sett ønsket maksimumsbeløp i dashbordet</div></div>
+          <div class="cap-step"><div class="cap-step-num">2</div><div class="cap-step-text">Automatisk varsel når du nærmer deg grensen</div></div>
+          <div class="cap-step"><div class="cap-step-num">3</div><div class="cap-step-text">Overforbruk stoppes automatisk ved grensen</div></div>
+          <div class="cap-step"><div class="cap-step-num">4</div><div class="cap-step-text">Juster grensen enkelt når som helst</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ CALCULATOR ════ -->
+<section class="sec-calc" id="kalkulator">
+  <div class="wrap">
+    <div class="eyebrow">Priskalkulator</div>
+    <h2 class="section-title">Beregn din <em>estimerte månedskostnad</em></h2>
+    <p class="section-lead">Velg plan og juster forventet bruk. Prisen er uendret innenfor pakken — overskridelser vises i rødt.</p>
+
+    <div class="calc-layout">
+      <div class="calc-panel">
+        <div class="calc-tabs">
+          <div class="calc-tab" data-plan="liten" onclick="selectPlan('liten',this)">
+            <span class="ct-name">Liten</span><span class="ct-size">1–15 ansatte</span>
+          </div>
+          <div class="calc-tab active" data-plan="smb" onclick="selectPlan('smb',this)">
+            <span class="ct-name">SMB</span><span class="ct-size">16–50 ansatte</span>
+          </div>
+          <div class="calc-tab" data-plan="mellom" onclick="selectPlan('mellom',this)">
+            <span class="ct-name">Mellomstor</span><span class="ct-size">51–150 ansatte</span>
+          </div>
+          <div class="calc-tab" data-plan="stor" onclick="selectPlan('stor',this)">
+            <span class="ct-name">Stor org.</span><span class="ct-size">151–500 ansatte</span>
+          </div>
+          <div class="calc-tab" data-plan="konsern" onclick="selectPlan('konsern',this)">
+            <span class="ct-name">Konsern</span><span class="ct-size">500+ ansatte</span>
+          </div>
+        </div>
+
+        <div class="calc-field">
+          <div class="calc-field-top">
+            <label class="calc-label">Møter per måned</label>
+            <span class="calc-inc">Inkludert: <span id="inc-m">250</span></span>
+          </div>
+          <div class="slider-wrap">
+            <input type="range" id="sl-m" min="0" max="600" value="180" oninput="calc()">
+            <span class="slider-val" id="val-m">180</span>
+          </div>
+          <div class="ov-line"><span class="ov-line-lbl" id="lbl-m"></span><span id="cost-m" class="ov-line-ok">Inkludert</span></div>
+        </div>
+
+        <div class="calc-field">
+          <div class="calc-field-top">
+            <label class="calc-label">AI-samtaler per måned</label>
+            <span class="calc-inc">Inkludert: <span id="inc-c">5 000</span></span>
+          </div>
+          <div class="slider-wrap">
+            <input type="range" id="sl-c" min="0" max="12000" value="2000" step="100" oninput="calc()">
+            <span class="slider-val" id="val-c">2 000</span>
+          </div>
+          <div class="ov-line"><span class="ov-line-lbl" id="lbl-c"></span><span id="cost-c" class="ov-line-ok">Inkludert</span></div>
+        </div>
+
+        <div class="calc-field">
+          <div class="calc-field-top">
+            <label class="calc-label">Dokumentsøk (RAG) per måned</label>
+            <span class="calc-inc">Inkludert: <span id="inc-r">2 500</span></span>
+          </div>
+          <div class="slider-wrap">
+            <input type="range" id="sl-r" min="0" max="6000" value="1200" step="50" oninput="calc()">
+            <span class="slider-val" id="val-r">1 200</span>
+          </div>
+          <div class="ov-line"><span class="ov-line-lbl" id="lbl-r"></span><span id="cost-r" class="ov-line-ok">Inkludert</span></div>
+        </div>
+
+        <div class="calc-field">
+          <div class="calc-field-top">
+            <label class="calc-label">AI-poeng per måned</label>
+            <span class="calc-inc">Inkludert: <span id="inc-p">50 000</span></span>
+          </div>
+          <div class="slider-wrap">
+            <input type="range" id="sl-p" min="0" max="120000" value="30000" step="500" oninput="calc()">
+            <span class="slider-val" id="val-p">30 000</span>
+          </div>
+          <div class="ov-line"><span class="ov-line-lbl" id="lbl-p"></span><span id="cost-p" class="ov-line-ok">Inkludert</span></div>
+        </div>
+
+        <div class="calc-field">
+          <div class="calc-field-top">
+            <label class="calc-label">Datalagring</label>
+            <span class="calc-inc">Inkludert: <span id="inc-s">500 GB</span></span>
+          </div>
+          <div class="slider-wrap">
+            <input type="range" id="sl-s" min="0" max="2000" value="250" step="10" oninput="calc()">
+            <span class="slider-val" id="val-s">250 GB</span>
+          </div>
+          <div class="ov-line"><span class="ov-line-lbl" id="lbl-s"></span><span id="cost-s" class="ov-line-ok">Inkludert</span></div>
+        </div>
+      </div>
+
+      <div class="calc-sticky">
+        <div class="result-card">
+          <div class="result-top">
+            <div class="res-plan-tag" id="res-tag">SMB · 16–50 ansatte</div>
+            <div class="res-lbl">Estimert månedskostnad</div>
+            <div class="res-total" id="res-total">7 900</div>
+            <div class="res-unit">kr / måned eks. mva</div>
+          </div>
+          <div class="result-body">
+            <div class="res-row"><span class="res-rl">Abonnement</span><span class="res-rv" id="r-sub">7 900 kr</span></div>
+            <div class="res-row"><span class="res-rl">Møter</span><span class="res-rv grn" id="r-m">Inkludert</span></div>
+            <div class="res-row"><span class="res-rl">AI-samtaler</span><span class="res-rv grn" id="r-c">Inkludert</span></div>
+            <div class="res-row"><span class="res-rl">Dokumentsøk</span><span class="res-rv grn" id="r-r">Inkludert</span></div>
+            <div class="res-row"><span class="res-rl">AI-poeng</span><span class="res-rv grn" id="r-p">Inkludert</span></div>
+            <div class="res-row"><span class="res-rl">Lagring</span><span class="res-rv grn" id="r-s">Inkludert</span></div>
+            <div class="res-row res-total-row"><span class="res-rl">Estimert total</span><span class="res-rv" id="r-tot" style="font-size:16px;">7 900 kr</span></div>
+          </div>
+          <div class="cap-box">
+            <div class="cap-box-label">Din betalingsgrense (valgfri)</div>
+            <div class="cap-box-desc">Sett et tak for månedlig overforbruk. Vi varsler og stopper automatisk ved grensen.</div>
+            <div class="cap-row">
+              <input type="number" class="cap-input" id="cap-in" placeholder="F.eks. 12 000" oninput="checkCap()">
+              <span class="cap-unit">kr / mnd</span>
+            </div>
+            <div class="cap-status" id="cap-st"></div>
+          </div>
+          <div class="impl-notice"><strong>Implementering:</strong> <span id="r-impl">49 900 kr</span> — engangsbeløp ved oppstart, ikke inkludert i månedlig estimat.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ ONBOARDING ════ -->
+<section class="sec-ob" id="onboarding">
+  <div class="wrap">
+    <div class="eyebrow">Onboarding</div>
+    <h2 class="section-title">Vi følger deg <em>fra dag én</em></h2>
+    <p class="section-lead">Implementeringskostnaden dekker et strukturert innføringsløp. Vi hjelper dere i gang, kobler oss på systemene dere allerede bruker, og sørger for at teamet er trygt med plattformen.</p>
+
+    <div class="ob-grid">
+      <div class="ob-card ob-t1">
+        <div class="ob-plan">Liten · 1–15 ansatte</div>
+        <div class="ob-name">Komme i gang</div>
+        <ul class="ob-items">
+          <li class="ob-item"><span class="ob-chk">✓</span>Digital oppstartsøkt med gjennomgang av plattformen</li>
+          <li class="ob-item"><span class="ob-chk">✓</span>Kobling mot Microsoft 365 eller Google Workspace</li>
+          <li class="ob-item"><span class="ob-chk">✓</span>Opplæring av nøkkelbrukere — praktisk og konkret</li>
+          <li class="ob-item"><span class="ob-chk">✓</span>AI-agent hjelper nye brukere i gang direkte i systemet</li>
+          <li class="ob-item"><span class="ob-chk">✓</span>Oppfølging etter 30 dager</li>
+        </ul>
+        <span class="ob-dur">Varighet: ca. 2–3 uker</span>
+      </div>
+
+      <div class="ob-card ob-t2">
+        <div class="ob-plan">SMB · 16–50 ansatte</div>
+        <div class="ob-name">Veiledet oppstart</div>
+        <ul class="ob-items">
+          <li class="ob-item"><span class="ob-chk">✓</span>Alt i Komme i gang</li>
+          <li class="ob-item"><span class="ob-chk">✓</span>Dedikert kontaktperson hos Opisense</li>
+          <li class="ob-item"><span class="ob-chk">✓</span>Oppsett av agenter og nøkkelflyter tilpasset dere</li>
+          <li class="ob-item"><span class="ob-chk">✓</span>Kurs for administratorer og superbrukere</li>
+          <li class="ob-item"><span class="ob-chk">✓</span>Oppfølging etter 60 dager</li>
+        </ul>
+        <span class="ob-dur">Varighet: ca. 3–4 uker</span>
+      </div>
+
+      <div class="ob-card ob-t3">
+        <div class="ob-plan">Mellomstor · 51–150 ansatte</div>
+        <div class="ob-name">Tilpasset implementering</div>
+        <ul class="ob-items">
+          <li class="ob-item"><span class="ob-chk">✓</span>Alt i Veiledet oppstart</li>
+          <li class="ob-item"><span class="ob-chk">✓</span>Gjennomgang av prosesser og behov på avdelingsnivå</li>
+          <li class="ob-item"><span class="ob-chk">✓</span>Integrasjon mot CRM, ERP eller fagsystem</li>
+          <li class="ob-item"><span class="ob-chk">✓</span>Opplæring fordelt på team og avdelinger</li>
+          <li class="ob-item"><span class="ob-chk">✓</span>Månedlig oppfølging første halvår</li>
+        </ul>
+        <span class="ob-dur">Varighet: 5–7 uker</span>
+      </div>
+
+      <div class="ob-card ob-t4">
+        <div class="ob-plan">Stor org. · 151–500 ansatte</div>
+        <div class="ob-name">Enterprise-innføring</div>
+        <ul class="ob-items">
+          <li class="ob-item"><span class="ob-chk">✓</span>Alt i Tilpasset implementering</li>
+          <li class="ob-item"><span class="ob-chk">✓</span>Dedikert Customer Success Manager</li>
+          <li class="ob-item"><span class="ob-chk">✓</span>Virksomhetsomfattende implementeringsplan</li>
+          <li class="ob-item"><span class="ob-chk">✓</span>Opplæring av interne instruktører</li>
+          <li class="ob-item"><span class="ob-chk">✓</span>6 måneders tett oppfølging med statusrapporter</li>
+        </ul>
+        <span class="ob-dur">Varighet: 8–12 uker</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ PILOT ════ -->
+<section class="sec-pilot" id="pilot">
+  <div class="wrap">
+    <div class="eyebrow">Pilotprogram</div>
+    <h2 class="section-title">Test i full skala <em>uten risiko</em></h2>
+    <p class="section-lead">Fast totalpris for tre måneder. Ingen overforbruksfakturering. Du ser reelt forbruksmønster og vet hva full drift koster — før du signerer.</p>
+
+    <div class="pilot-layout">
+      <div class="pilot-card">
+        <div class="pilot-top">
+          <div class="pilot-lbl">Fast totalpris · 3 måneder</div>
+          <div class="pilot-price">24 900</div>
+          <div class="pilot-note">kr eks. mva · implementering inkludert · ingen overforbruksavregning</div>
+        </div>
+        <div class="pilot-body">
+          <div class="pilot-row"><span class="pilot-rl">Varighet</span><span class="pilot-rv">3 måneder (fast)</span></div>
+          <div class="pilot-row"><span class="pilot-rl">Brukere</span><span class="pilot-rv">Inntil 10</span></div>
+          <div class="pilot-row"><span class="pilot-rl">Overforbruksfakturering</span><span class="pilot-rv">Nei — fri bruk i piloten</span></div>
+          <div class="pilot-row"><span class="pilot-rl">Integrasjon</span><span class="pilot-rv">M365 eller Google Workspace</span></div>
+          <div class="pilot-row"><span class="pilot-rl">Implementering</span><span class="pilot-rv">Inkludert</span></div>
+          <div class="pilot-row"><span class="pilot-rl">Konverteringsbonus</span><span class="pilot-rv">10 % rabatt første år</span></div>
+        </div>
+      </div>
+
+      <div class="pilot-points">
+        <div class="ppt"><div class="ppt-ico">📊</div><div><div class="ppt-title">Se reelt forbruksmønster</div><div class="ppt-desc">Etter tre måneder vet du nøyaktig hvilken pakke som passer. Konverteringssamtalen er datadrevet.</div></div></div>
+        <div class="ppt"><div class="ppt-ico">📅</div><div><div class="ppt-title">Evalueringsmøte uke 6 og 11</div><div class="ppt-desc">Gjennomgang med Opisense basert på faktisk bruksdata. Vi anbefaler riktig plan og konfigurasjon.</div></div></div>
+        <div class="ppt"><div class="ppt-ico">🎁</div><div><div class="ppt-title">10 % rabatt ved konvertering</div><div class="ppt-desc">Signerer du 12-måneders avtale innen piloten, får du 10 % rabatt på abonnementsavgiften det første året.</div></div></div>
+        <div class="ppt"><div class="ppt-ico">🔒</div><div><div class="ppt-title">Fast pris — ingen tillegg</div><div class="ppt-desc">24 900 kr er alt. Bruk plattformen fritt i tre måneder uten å tenke på overforbruk.</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ FAQ ════ -->
+<section class="sec-faq" id="faq">
+  <div class="wrap">
+    <div class="faq-center">
+      <div class="eyebrow">Spørsmål og svar</div>
+      <h2 class="section-title">Vanlige <em>spørsmål</em></h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-trigger">Hva er en AI-samtale?<span class="faq-icon">+</span></button>
+        <div class="faq-body"><div class="faq-body-inner"><p class="faq-answer">En AI-samtale er ett spørsmål til AI-assistenten — for eksempel «Hva er statusen på prosjekt X?» eller «Oppsummer dette dokumentet». Assistenten kan svare ved å søke internt i systemene dine, søke på nettet, eller kombinere begge. Én samtale = én forespørsel med tilhørende svar.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-trigger">Hva er forskjellen på AI-samtaler og AI-poeng?<span class="faq-icon">+</span></button>
+        <div class="faq-body"><div class="faq-body-inner"><p class="faq-answer">AI-samtaler teller antall ganger noen stiller et spørsmål til assistenten. AI-poeng måler den underliggende regnekraften som brukes av AI-agentene — inkludert lengre automatiserte prosesser som kjøres i bakgrunnen uten at en bruker stiller et spørsmål direkte. Enkelt sagt: samtaler teller «henvendelser», poeng teller «motorkraft».</p></div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-trigger">Hva skjer hvis vi bruker mer enn kvoten?<span class="faq-icon">+</span></button>
+        <div class="faq-body"><div class="faq-body-inner"><p class="faq-answer">Tjenesten fortsetter uten avbrudd. Overskridelsen faktureres ved månedsslutt. Du kan sette en betalingsgrense i dashbordet — da stopper overforbruk automatisk og du mottar varsel i god tid. De fleste virksomheter bruker godt under kvoten de første månedene.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-trigger">Er kvotenivåene realistiske for vår størrelse?<span class="faq-icon">+</span></button>
+        <div class="faq-body"><div class="faq-body-inner"><p class="faq-answer">Ja — vi har satt kvoter med god margin. SMB-pakken inkluderer for eksempel 250 møter per måned, som tilsvarer over 6 møter per arbeidsdag for en bedrift med 50 ansatte. Pilotprogrammet er designet for å gi deg reelt forbruksdata slik at du velger riktig pakke basert på faktisk bruk.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-trigger">Hva er inkludert i implementeringskostnaden?<span class="faq-icon">+</span></button>
+        <div class="faq-body"><div class="faq-body-inner"><p class="faq-answer">Implementeringskostnaden dekker hele oppstartsløpet — kobling mot eksisterende systemer (Microsoft 365, Google Workspace, CRM o.l.), oppsett av agenter og prosesser, og opplæring av teamet. Detaljene varierer etter plan, se onboarding-seksjonen for en oversikt over hva som er inkludert i din pakke.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-trigger">Kan vi oppgradere plan underveis?<span class="faq-icon">+</span></button>
+        <div class="faq-body"><div class="faq-body-inner"><p class="faq-answer">Ja — oppgradering trer i kraft ved neste faktureringsperiode. Nedgradering krever 30 dagers skriftlig varsel. Prisene i signert avtale er låst for avtalens løpetid.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ CTA ════ -->
+<section class="sec-cta" id="kontakt">
+  <div class="cta-inner">
+    <div class="cta-k">Klar til å starte?</div>
+    <h2 class="cta-h">La oss finne<br>riktig løsning <em>for deg</em></h2>
+    <p class="cta-d">Start med pilotprogrammet og se reelt forbruk — deretter velger du plan basert på data, ikke estimater.</p>
+    <div class="cta-btns">
+      <a href="mailto:hei@opisense.no" class="btn-w">Start pilotsamtale</a>
+      <a href="#planer" class="btn-g">Se planer igjen</a>
+    </div>
+    <div class="cta-contacts">
+      <span class="cta-ci">📧 <a href="mailto:hei@opisense.no">hei@opisense.no</a></span>
+      <span class="cta-ci">🌐 <a href="#">opisense.no</a></span>
+      <span class="cta-ci">📞 <a href="#">+47 000 00 000</a></span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">Opisense</div>
+  <div class="footer-copy">© 2025 Opisense AS · Alle priser ekskl. mva · Versjon 3.0 · Konfidensiell</div>
+  <div class="footer-links"><a href="#">Personvern</a><a href="#">Vilkår</a><a href="#">Kontakt</a></div>
+</footer>
+
+<script>
+const PLANS = {
+  liten:  {name:'Liten',      size:'1–15 ansatte',   sub:3900, impl:24900, m:80,  c:1200, r:600,  p:15000, s:150,  mx:{m:300,c:4000,r:2000,p:50000,s:600}},
+  smb:    {name:'SMB',        size:'16–50 ansatte',  sub:7900, impl:49900, m:250, c:5000, r:2500, p:50000, s:500,  mx:{m:700,c:12000,r:6000,p:120000,s:2000}},
+  mellom: {name:'Mellomstor', size:'51–150 ansatte', sub:17900,impl:89900, m:800, c:16000,r:8000, p:150000,s:2000, mx:{m:2500,c:40000,r:20000,p:400000,s:8000}},
+  stor:   {name:'Stor org.',  size:'151–500 ansatte',sub:34900,impl:174900,m:2500,c:50000,r:25000,p:500000,s:10000,mx:{m:8000,c:120000,r:60000,p:1200000,s:40000}},
+  konsern:{name:'Konsern',    size:'500+ ansatte',   sub:null, impl:249000,m:null,c:null, r:null, p:null,  s:null, mx:{m:8000,c:120000,r:60000,p:1200000,s:40000}}
+};
+const RATES = {m:19, c:2, r:1.5, p:0.5, s:0.49};
+let cur = 'smb';
+
+function fmt(n){ return Math.round(n).toLocaleString('no-NO'); }
+function fkr(n){ return fmt(n)+' kr'; }
+function fmtS(gb){ return gb>=1000 ? fmt(gb/1000)+' TB' : fmt(gb)+' GB'; }
+
+function setSlider(id, val, quota, max){
+  const sl = document.getElementById(id);
+  const isOver = quota!=null && val > quota;
+  const pct = quota ? Math.min(quota,val)/max*100 : val/max*100;
+  const vpct = val/max*100;
+  sl.style.background = isOver
+    ? 'linear-gradient(to right,var(--green-300) '+pct+'%,#f5c6c1 '+pct+'%)'
+    : 'linear-gradient(to right,var(--green-500) '+vpct+'%,var(--sand-300) '+vpct+'%)';
+}
+
+function setOvLine(lblId, costId, ov, cost, unit){
+  const lbl=document.getElementById(lblId), cel=document.getElementById(costId);
+  if(ov>0){lbl.textContent='+'+fmt(ov)+' '+unit+' over kvote';cel.textContent='+ '+fkr(cost);cel.className='ov-line-cost';}
+  else{lbl.textContent='';cel.textContent='Inkludert';cel.className='ov-line-ok';}
+}
+
+function setResRow(id, cost){
+  const el=document.getElementById(id);
+  if(cost>0){el.textContent='+ '+fkr(cost);el.className='res-rv red';}
+  else{el.textContent='Inkludert';el.className='res-rv grn';}
+}
+
+function selectPlan(key, el){
+  cur=key;
+  document.querySelectorAll('.calc-tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  const p=PLANS[key];
+  ['m','c','r','p','s'].forEach(k=>{ document.getElementById('sl-'+k).max=p.mx[k]; });
+  document.getElementById('inc-m').textContent = p.m ? fmt(p.m) : '—';
+  document.getElementById('inc-c').textContent = p.c ? fmt(p.c) : '—';
+  document.getElementById('inc-r').textContent = p.r ? fmt(p.r) : '—';
+  document.getElementById('inc-p').textContent = p.p ? fmt(p.p) : '—';
+  document.getElementById('inc-s').textContent = p.s ? fmtS(p.s) : '—';
+  if(!p.sub){
+    document.getElementById('res-tag').textContent=p.name+' · '+p.size;
+    document.getElementById('res-total').textContent='Etter avtale';
+    ['r-sub','r-tot'].forEach(id=>{document.getElementById(id).textContent='Etter avtale';});
+    ['r-m','r-c','r-r','r-p','r-s'].forEach(id=>{const e=document.getElementById(id);e.textContent='—';e.className='res-rv dim';});
+    document.getElementById('r-impl').textContent='Fra 249 000 kr';
+    return;
+  }
+  calc();
+}
+
+function calc(){
+  const p=PLANS[cur];
+  if(!p.sub) return;
+  const mv=parseInt(document.getElementById('sl-m').value);
+  const cv=parseInt(document.getElementById('sl-c').value);
+  const rv=parseInt(document.getElementById('sl-r').value);
+  const pv=parseInt(document.getElementById('sl-p').value);
+  const sv=parseInt(document.getElementById('sl-s').value);
+
+  document.getElementById('val-m').textContent=fmt(mv);
+  document.getElementById('val-c').textContent=fmt(cv);
+  document.getElementById('val-r').textContent=fmt(rv);
+  document.getElementById('val-p').textContent=fmt(pv);
+  document.getElementById('val-s').textContent=fmtS(sv);
+
+  ['m','c','r','p','s'].forEach(k=>{
+    const vals={m:mv,c:cv,r:rv,p:pv,s:sv};
+    const quotas={m:p.m,c:p.c,r:p.r,p:p.p,s:p.s};
+    const maxes={m:parseInt(document.getElementById('sl-m').max),c:parseInt(document.getElementById('sl-c').max),r:parseInt(document.getElementById('sl-r').max),p:parseInt(document.getElementById('sl-p').max),s:parseInt(document.getElementById('sl-s').max)};
+    const v=vals[k], q=quotas[k], mx=maxes[k];
+    document.getElementById('val-'+k).className='slider-val'+(q&&v>q?' over':'');
+    setSlider('sl-'+k, v, q, mx);
+  });
+
+  const om=Math.max(0,mv-p.m),cm=om*RATES.m;
+  const oc=Math.max(0,cv-p.c),cc=oc*RATES.c;
+  const or=Math.max(0,rv-p.r),cr=or*RATES.r;
+  const op=Math.max(0,pv-p.p),cp=op*RATES.p;
+  const os=Math.max(0,sv-p.s),cs=os*RATES.s;
+
+  setOvLine('lbl-m','cost-m',om,cm,'møter');
+  setOvLine('lbl-c','cost-c',oc,cc,'samtaler');
+  setOvLine('lbl-r','cost-r',or,cr,'søk');
+  setOvLine('lbl-p','cost-p',op,cp,'poeng');
+  setOvLine('lbl-s','cost-s',os,cs,'GB');
+
+  const total=p.sub+cm+cc+cr+cp+cs;
+  document.getElementById('res-tag').textContent=p.name+' · '+p.size;
+  document.getElementById('res-total').textContent=fmt(total);
+  document.getElementById('r-sub').textContent=fkr(p.sub);
+  document.getElementById('r-tot').textContent=fkr(total);
+  document.getElementById('r-impl').textContent=fkr(p.impl);
+  setResRow('r-m',cm);setResRow('r-c',cc);setResRow('r-r',cr);setResRow('r-p',cp);setResRow('r-s',cs);
+
+  checkCap(total);
+}
+
+function checkCap(total){
+  const cap=parseFloat(document.getElementById('cap-in').value);
+  const st=document.getElementById('cap-st');
+  if(!cap||isNaN(cap)){st.classList.remove('show','ok','warn');return;}
+  const est=total||PLANS[cur].sub||0;
+  if(est>cap){st.textContent='Estimert kostnad ('+fkr(est)+') overstiger grensen din. Overforbruk stoppes ved '+fkr(cap)+'.';st.className='cap-status show warn';}
+  else{st.textContent='God margin — '+fkr(cap-est)+' igjen til grensen.';st.className='cap-status show ok';}
+}
+
+window.addEventListener('scroll',()=>{document.getElementById('nav').classList.toggle('shadow',window.scrollY>40);},{passive:true});
+
+document.querySelectorAll('.faq-trigger').forEach(t=>{
+  t.addEventListener('click',()=>{
+    const item=t.closest('.faq-item');
+    const open=item.classList.contains('is-open');
+    document.querySelectorAll('.faq-item').forEach(el=>el.classList.remove('is-open'));
+    if(!open)item.classList.add('is-open');
+  });
+});
+
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const href=a.getAttribute('href');
+    if(href==='#')return;
+    const target=document.querySelector(href);
+    if(target){e.preventDefault();window.scrollTo({top:target.getBoundingClientRect().top+window.scrollY-70,behavior:'smooth'});}
+  });
+});
+
+selectPlan('smb',document.querySelector('[data-plan="smb"]'));
+</script>
+</body>
+</html>
